@@ -18,7 +18,7 @@ export let baseRoles: Array<Role> = [
     {id: "jager", name: "Jager", icon: "🏹", firstNight: false, night: false},
 ]
 export let fullMoonRoles: Array<Role> = [
-    {id: "fluitspeler", name: "Fluitspeler", icon: "🧙‍♀️", firstNight: true, night: true}, // Betover spelers
+    {id: "fluitspeler", name: "Fluitspeler", icon: "🕺", firstNight: true, night: true}, // Betover spelers
     {id: "dorpsgek", name: "Dorpsgek", icon: "😵", firstNight: false, night: false},  // Cant be killed by villagers
     {id: "dorpsoudste", name: "Dorpsoudste", icon: "👴", firstNight: true, night: false}, // Survives one werewolf attack
     {id: "zondebok", name: "Zondebok", icon: "🐐", firstNight: false, night: false},  //
