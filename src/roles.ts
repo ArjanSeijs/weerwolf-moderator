@@ -5,6 +5,27 @@ export type Role = {
     night: boolean | (() => boolean)
     id: string
 }
+
+export type Player = {
+    name: string, role?: string, gameData: {
+        lover?: boolean
+        rat?: boolean
+        wolf_target? : boolean
+        bad_wolf_target? : boolean
+        witch_target? : boolean
+
+
+        healer_protection? : boolean
+        witch_protection? : boolean
+        wild_mentor? : boolean
+
+        fox_power? : boolean //true
+        village_elder_protection? : boolean //true
+
+
+        slut_location? : string
+    }
+};
 //https://www.youtube.com/watch?v=AjMsrWGKPGI
 export let baseRoles: Array<Role> = [
     // Base Game
@@ -21,7 +42,7 @@ export let fullMoonRoles: Array<Role> = [
     {id: "fluitspeler", name: "Fluitspeler", icon: "🕺", firstNight: true, night: true}, // Betover spelers
     {id: "dorpsgek", name: "Dorpsgek", icon: "😵", firstNight: false, night: false},  // Cant be killed by villagers
     {id: "dorpsoudste", name: "Dorpsoudste", icon: "👴", firstNight: true, night: false}, // Survives one werewolf attack
-    {id: "zondebok", name: "Zondebok", icon: "🐐", firstNight: false, night: false},  //
+    {id: "zondebok", name: "Zondebok", icon: "🐐", firstNight: false, night: false},  // dies on tie
     {id: "genezer", name: "Genezer", icon: "🚑", firstNight: true, night: false},  // Protect one, only one in row (except innocent girl)
 ]
 export let characterRoles: Array<Role> = [
@@ -36,7 +57,7 @@ export let characterRoles: Array<Role> = [
     {id: "oerwolf", name: "Besmettelijke Oerwolf ", icon: "🐺", firstNight: true, night: true}, // Can change one person into werewolf once.
     {id: "grote_boze_wolf", name: "Grote Boze Wolf ", icon: "🐺", firstNight: true, night: () => true},  // Can kill another player until werewolf is dead.
     {id: "zigeunerin", name: "Zigeunerin", icon: "😀", firstNight: true, night: true},    // Something with special card
-    {id: "raadsheer", name: "Stotterende Raadsheer", icon: "👑", firstNight: true, night: false}, //
+    {id: "raadsheer", name: "Stotterende Raadsheer", icon: "👑", firstNight: true, night: false}, // Can prevent villager kill with secret handsign
     {id: "toneelspeler", name: "Toneelspeler", icon: "🤵", firstNight: true, night: () => true},  // Choose one of three cards (no werewolf). Plays role untill next night. Only role once
     {id: "sektarier", name: "Verschrikkelijke Sektariër", icon: "🧙", firstNight: false, night: false},    // Kill other half
     {id: "omroeper", name: "Omroeper", icon: "🎙️", firstNight: false, night: false},    // Something with card
