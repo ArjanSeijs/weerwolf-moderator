@@ -1,9 +1,10 @@
 <script setup lang="ts">
-const props: { readonly gameOptions?: GameOptions } = defineProps(['gameOptions'])
-
-import {baseRoles, characterRoles, fullMoonRoles, miscRoles, getIcon, roleOrder} from "@/roles";
+import {baseRoles, characterRoles, fullMoonRoles, miscRoles, getIcon} from "@/roles";
 import {ref} from "vue";
-import {Game, GameOptions, Player} from "@/game";
+import {Game, GameOptions, Player, TimePeriod} from "@/game";
+import Role from "@/components/game/Role.vue";
+
+const props: { readonly gameOptions?: GameOptions } = defineProps(['gameOptions'])
 
 let gameOptions = props.gameOptions ?? {
   selectedRoles: baseRoles.concat(...characterRoles).concat(...fullMoonRoles).concat(...miscRoles),
@@ -18,17 +19,12 @@ function selectRole($event, player: Player, roleId: string) {
   player.role = input.checked ? roleId : null
 }
 
-function setLover($event, player: Player) {
-  let input = $event.target as HTMLInputElement
-  player.gameData.lover = input.checked
-}
-
 </script>
 
 <template>
-  <div class="bg">
+  <div class="bg" v-if="game.gameTime.period === TimePeriod.Night && game.getCurrentRole() !== undefined">
     <h1 class="center" style="margin: 0; width: 100%">
-      Night {{ game.gameTime.number }} ({{ game.getProgress() }})
+      🌑 Night {{ game.gameTime.number }} ({{ game.getProgress() }}) 🌑
     </h1>
     <div class="icon center">{{ game.getCurrentRole().icon }}</div>
     <br>
@@ -54,30 +50,41 @@ function setLover($event, player: Player) {
           <span>
           {{ player.effectIcons() }}
           </span>
-          <!-- Cupid Lover Selector -->
-          <span v-if="game.gameTime.number === 1 && game.getCurrentRole().id === 'cupido'">
-          <label for="heart-{$player}">|❤️</label>
-          <input type="checkbox" id="heart-{$player}"
-                 :checked="!!player.gameData.lover"
-                 @click="setLover($event, player)">
-          </span>
-          <!-- Kleine wilde mentor -->
-
+          <Role :game="game" :player="player" night="first" icon="❤️" roleID="cupido" field="lover"/>
+          <Role :game="game" :player="player" night="first" icon="🧑‍🏫" roleID="wilde" field="wild_mentor"/>
           <!---- Other Nights ---->
-          <!-- Slut other home -->
-          <!-- Witch Kill -->
-          <!-- Witch Protect -->
-          <!-- Healer Protect -->
-          <!-- Wolf kill -->
-          <!-- Bad Wolf kill -->
-          <!-- Ancient Wolf kill -->
-          <!-- White Wolf kill -->
-          <!-- Fluit Player Choose -->
+          <Role :game="game" :player="player" night="all" icon="🛌" roleID="slet" field="slut_location"/>
+          <Role :game="game" :player="player" night="all" icon="⚕️" roleID="healer" field="healer_protection"/>
+          <Role :game="game" :player="player" night="all" icon="🛡️" roleID="heks" field="witch_protection"/>
+
+          <Role :game="game" :player="player" night="all" icon="🐺️" roleID="weerwolf" field="wolf_target"/>
+          <Role :game="game" :player="player" night="all" icon="🐺️" roleID="grote_boze_wolf" field="bad_wolf_target"/>
+          <Role :game="game" :player="player" night="all" icon="🐺️" roleID="witte_weerwolf" field="white_wolf_target"/>
+
+          <Role :game="game" :player="player" night="all" icon="🧪" roleID="heks" field="witch_target"/>
+
+          <!--          <Role :game="game" :player="player" night="all" icon="🐺️" roleID="oerwolf" field="white_wolf_target"/>-->
+          <!--          <Role :game="game" :player="player" night="all" icon="👴" roleID="dorpsoudste" field="village_elder_protection"/>-->
+          <!--          <Role :game="game" :player="player" night="all" icon="🦊"roleID="vos" field="fox_power"/>-->
+
+          <Role :game="game" :player="player" night="all" icon="🐀" roleID="fluitspeler" field="rat"/>
         </span>
       </span>
       <hr>
     </div>
   </div>
+  <div class="bg" v-if="game.gameTime.period === TimePeriod.Day">
+
+    <h1 class="center" style="margin: 0; width: 100%">
+      ☀️ Day {{ game.gameTime.number }} ☀️
+    </h1>
+    <button @click="game.prev()"><-</button>
+    <button @click="game.next()">-></button>
+    <hr>
+  </div>
+  <span class="bg" v-else>
+    No Roles Selected!
+  </span>
 </template>
 
 <style scoped>
@@ -87,7 +94,7 @@ function setLover($event, player: Player) {
 }
 
 .player-selector {
-  font-size: min(30vw, 1em);
+  font-size: min(30vw, 1.5em);
   padding: 3px;
   display: block;
 }

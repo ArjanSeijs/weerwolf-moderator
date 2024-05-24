@@ -8,8 +8,6 @@ const RRolePicker = ref(null)
 const RPlayerSelector = ref(null)
 
 function startGame() {
-  // console.log(RRolePicker)
-  // console.log(RPlayerSelector.value.players[0])
   let gameOptions = {
     players: [...RPlayerSelector.value.players],
     selectedRoles: [...RRolePicker.value.selectedRoles()]

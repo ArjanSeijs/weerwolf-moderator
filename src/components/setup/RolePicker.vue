@@ -10,6 +10,7 @@ const fullMoonRolesRef = getRolesRef(fullMoonRoles)
 const miscRolesRef = getRolesRef(miscRoles)
 const customRoles = getRolesRef([])
 
+const customRoleInput = ref("")
 
 type roleSelection = { role: Role, selected: boolean };
 
@@ -21,14 +22,10 @@ function getRolesRef(roles: Array<Role>): Ref<UnwrapRef<roleSelection[]>> {
 }
 
 function addRole() {
-  let roleElm = document.getElementById("custom-role") as HTMLInputElement
-  let name = roleElm.value;
-  if (name.length <= 0) return
-  if (customRoles.value.every(value => value.role.name != name)) {
-    let id = name.toLowerCase().replace(" ", "_");
-    customRoles.value.push({role: {icon: "🎨", name: name, firstNight: true, night: true, id: id}, selected: true})
-    roleElm.value = ""
-  }
+  let name = customRoleInput.value
+  let id = name.toLowerCase().replace(" ", "_");
+  customRoles.value.push({role: {icon: "🎨", name: name, firstNight: true, night: true, id: id}, selected: true})
+  customRoleInput.value = ""
 }
 
 function removeRole(name: string) {
@@ -77,7 +74,7 @@ defineExpose({selectedRoles})
       <CustomRoleInput :role="role" @remove="removeRole"></CustomRoleInput>
     </div>
   </div>
-  <input type="text" placeholder="Custom Role" id="custom-role">
+  <input type="text" placeholder="Custom Role" v-model="customRoleInput">
   <button @click="addRole()">+</button>
 
 </template>

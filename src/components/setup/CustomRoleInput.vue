@@ -1,11 +1,11 @@
 <script setup>
-defineProps(['role', 'removeFunc', 'selected'])
+defineProps(['role', 'selected'])
 </script>
 
 <template>
-  <input type="checkbox" :name="role.name" :id="role.id" :checked="selected">
-  <label :for="role.id">{{ role.icon }} {{ role.name }}
-    <button @click="$emit('remove',name)">X</button>
+  <input type="checkbox" :name="role.role.id" :id="role.role.id" :checked="role.selected">
+  <label :for="role.role.id">{{ role.role.icon }} {{ role.role.name }}
+    <button @click="$emit('remove',role.role.name)">X</button>
   </label><br>
 </template>
 
