@@ -1,15 +1,17 @@
 <script setup lang="ts">
+const props: { readonly gameOptions?: GameOptions } = defineProps(['gameOptions'])
+
 import {baseRoles, characterRoles, fullMoonRoles, miscRoles, getIcon, roleOrder} from "@/roles";
 import {ref} from "vue";
-import {Game, Player} from "@/Game";
+import {Game, GameOptions, Player} from "@/game";
 
-let gameOptions = {
+let gameOptions = props.gameOptions ?? {
   selectedRoles: baseRoles.concat(...characterRoles).concat(...fullMoonRoles).concat(...miscRoles),
   players: ['Art', 'Beg', 'Cas', 'Dik', 'Els', 'Fin', 'Gus', 'Hil', 'Ike', 'Jas', 'Kim', 'Lw', 'Mik',
     'Nil', 'One', 'Pim', 'Que', 'Rik', 'Sus', 'Tim', 'Uru', 'Vie', 'Wil', 'Xan', 'Yas', 'Zil']
 }
 
-let game = ref(new Game(gameOptions))
+const game = ref(new Game(gameOptions))
 
 function selectRole($event, player: Player, roleId: string) {
   let input = $event.target as HTMLInputElement
@@ -26,7 +28,7 @@ function setLover($event, player: Player) {
 <template>
   <div class="bg">
     <h1 class="center" style="margin: 0; width: 100%">
-      Night {{ game.gameTime.number }} ({{ game.getProgress()}})
+      Night {{ game.gameTime.number }} ({{ game.getProgress() }})
     </h1>
     <div class="icon center">{{ game.getCurrentRole().icon }}</div>
     <br>

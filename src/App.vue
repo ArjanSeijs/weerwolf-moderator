@@ -1,6 +1,5 @@
 <script setup>
-import SetupScreen from "@/components/Setup/SetupScreen.vue";
-import Game from "@/components/Game.vue";
+import SetupScreen from "@/components/setup/SetupScreen.vue";
 </script>
 
 <template>
@@ -8,9 +7,8 @@ import Game from "@/components/Game.vue";
 
 <!--  </header>-->
 
-  <main class="center">
-<!--    <SetupScreen/>-->
-    <Game/>
+  <main id="main" class="center">
+    <SetupScreen/>
   </main>
 </template>
 

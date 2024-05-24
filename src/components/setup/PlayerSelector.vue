@@ -1,0 +1,37 @@
+<script setup lang="ts">
+import PlayerInput from "@/components/setup/PlayerInput.vue";
+import {Ref, UnwrapRef, ref,} from "vue";
+
+let players: Ref<UnwrapRef<string[]>> = ref([])
+
+function addPlayer() {
+  let personElm = document.getElementById("player-name") as HTMLInputElement
+  if (personElm.value.length <= 0) return
+  if (players.value.every(value => value !== personElm.value)) {
+    players.value.push(personElm.value)
+    personElm.value = ""
+  }
+}
+
+function removePlayer(name: string) {
+  let index = players.value.indexOf(name);
+  if (index > -1) {
+    players.value.splice(index, 1)
+  }
+}
+
+defineExpose({players})
+</script>
+
+<template>
+  <h1>Players</h1>
+  <div v-for="name in players">
+    <PlayerInput :name="name" @remove="removePlayer"></PlayerInput>
+  </div>
+  <input type="text" placeholder="Name" id="player-name">
+  <button @click="addPlayer">+</button>
+</template>
+
+<style scoped>
+
+</style>
