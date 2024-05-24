@@ -6,26 +6,7 @@ export type Role = {
     id: string
 }
 
-export type Player = {
-    name: string, role?: string, gameData: {
-        lover?: boolean
-        rat?: boolean
-        wolf_target? : boolean
-        bad_wolf_target? : boolean
-        witch_target? : boolean
 
-
-        healer_protection? : boolean
-        witch_protection? : boolean
-        wild_mentor? : boolean
-
-        fox_power? : boolean //true
-        village_elder_protection? : boolean //true
-
-
-        slut_location? : string
-    }
-};
 //https://www.youtube.com/watch?v=AjMsrWGKPGI
 export let baseRoles: Array<Role> = [
     // Base Game
@@ -69,6 +50,16 @@ export let miscRoles: Array<Role> = [
     {id: "witte_weerwolf", name: "Witte Weerwolf", icon: "🐺️", firstNight: true, night: () => true}, // Wolf
     {id: "beer", name: "Titus & zijn Dansende Beer", icon: "🐻", firstNight: true, night: false}, // Growl if werewolf left or right of him
 ]
+
+export let allRoles: Array<Role> = baseRoles.concat(fullMoonRoles).concat(characterRoles).concat(miscRoles)
+const RoleMap: { [key: string]: Role } = allRoles.reduce(
+    (previousValue, currentValue) => ({...previousValue, ...{[currentValue.id]: currentValue}}),
+    {} as { [key: string]: Role }
+)
+
+export function getIcon(roleId: string) {
+    return RoleMap[roleId]?.icon ?? ""
+}
 
 export let roleOrder = ["dief", "meisje", "slet", "cupido", "raadsheer", "tweeling", "drieling",
     "wilde", "beer", "dorpsoudste", "toneelspeler", "ziener", "vos", "genezer", "weerwolf", "oerwolf", "grote_boze_wolf", "heks",
