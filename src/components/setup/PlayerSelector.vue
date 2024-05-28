@@ -7,6 +7,9 @@ let players: Ref<UnwrapRef<string[]>> = ref([])
 function addPlayer() {
   let personElm = document.getElementById("player-name") as HTMLInputElement
   if (personElm.value.length <= 0) return
+  if (personElm.value === "debug") {
+    for (let i = 0; i < 26; i++) players.value.push(`Player ${i}`)
+  }
   if (players.value.every(value => value !== personElm.value)) {
     players.value.push(personElm.value)
     personElm.value = ""

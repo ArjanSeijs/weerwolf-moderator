@@ -31,11 +31,13 @@ export type GameData = {
 export class Player {
     name: string
     role?: string
+    alive: boolean
     gameData: GameData
 
     constructor(name: string) {
         this.name = name
         this.gameData = {}
+        this.alive = true
     }
 
     effectIcons() {
@@ -56,6 +58,26 @@ export class Player {
         if (this.gameData.wild_mentor) result += "🧑‍🏫"
         if (this.gameData.lover) result += "❤️"
         return result
+    }
+
+    survivedNight(players: Player[], acc: Player[] = []): boolean {
+        if (acc.indexOf(this) > -1) return true;
+        if (this.gameData.lover) {
+            let lover_death = players
+                .filter(p => p != this)
+                .filter(p => p.gameData.lover)
+                .filter(p => !p.survivedNight(players, [...acc, this]))
+                .length > 0;
+            if (lover_death) return false
+        }
+        if (this.role === "slet") {
+            let location = players.filter(p => p.gameData.slut_location && p !== this)[0]
+            if (location !== undefined) return location.survivedNight(players, [...acc, this])
+        }
+
+        let killed = this.gameData.wolf_target || this.gameData.bad_wolf_target || this.gameData.witch_target
+        let protection = this.gameData.healer_protection || this.gameData.witch_protection || this.gameData.village_elder_protection
+        return (!killed || protection)
     }
 
     nextNight() {
@@ -98,16 +120,17 @@ export class Game {
             return
         }
         if (this.gameTime.period === TimePeriod.Day) {
-            this.gameTime.number++
-            this.roleIndex = 0
-            this.gameTime.period = TimePeriod.Night
             for (let player of this.players) {
                 player.nextNight()
             }
-        } else {
-            if ((this.gameTime.number === 1 && this.roleIndex === this.firstNightRoles.length)
-                || (this.gameTime.number > 1 && this.roleIndex === this.nightRoles.length)) {
-                this.gameTime.period = TimePeriod.Day
+            this.gameTime.number++
+            this.roleIndex = 0
+            this.gameTime.period = TimePeriod.Night
+        } else if ((this.gameTime.number === 1 && this.roleIndex === this.firstNightRoles.length)
+            || (this.gameTime.number > 1 && this.roleIndex === this.nightRoles.length)) {
+            this.gameTime.period = TimePeriod.Day
+            for (let player of this.players) {
+                if (!player.survivedNight(this.players)) player.alive = false
             }
         }
     }
@@ -122,5 +145,9 @@ export class Game {
 
     getProgress(): string {
         return `${this.roleIndex + 1}/${this.gameTime.number === 1 ? this.firstNightRoles.length : this.nightRoles.length}`
+    }
+
+    getPlayersWithRole(roleId: string): Player[] {
+        return this.players.filter(player => player.role === roleId);
     }
 }

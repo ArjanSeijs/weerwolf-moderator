@@ -61,6 +61,6 @@ export function getIcon(roleId: string) {
     return RoleMap[roleId]?.icon ?? ""
 }
 
-export let roleOrder = ["dief", "meisje", "slet", "cupido", "raadsheer", "tweeling", "drieling",
-    "wilde", "beer", "dorpsoudste", "toneelspeler", "ziener", "vos", "genezer", "weerwolf", "oerwolf", "grote_boze_wolf", "heks",
+export let roleOrder = ["dief", "toneelspeler", "meisje", "slet", "cupido", "raadsheer", "tweeling", "drieling",
+    "wilde", "beer", "dorpsoudste", "ziener", "vos", "genezer", "weerwolf", "oerwolf", "grote_boze_wolf", "heks",
     "witte_weerwolf", "zigeunerin", "fluitspeler"]
