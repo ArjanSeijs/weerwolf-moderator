@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {ref} from "vue";
 import {Game, GameOptions, Player, TimePeriod} from "@/game";
-import RoleTargets from "@/components/game/Role.vue";
+import RoleTargets from "@/components/game/RoleTargets.vue";
 import {getIcon} from "@/roleUtil";
 
 const props: { readonly gameOptions?: GameOptions } = defineProps(['gameOptions'])
@@ -43,23 +43,25 @@ function selectRole($event, player: Player, roleId: string) {
           {{ player.effectIcons() }}
           </span>
           <RoleTargets :game="game" :player="player" night="first" icon="❤️" roleID="cupido" field="lover"/>
-          <RoleTargets :game="game" :player="player" night="first" icon="🧑‍🏫" roleID="wilde" field="wild_mentor"/>
+          <RoleTargets :game="game" :player="player" night="first" icon="🧑‍🏫" roleID="wilde" field="wild_mentor"
+                       action-target="other"/>
           <!---- Other Nights ---->
           <RoleTargets :game="game" :player="player" night="all" icon="🛌" roleID="slet" field="slut_location"/>
           <RoleTargets :game="game" :player="player" night="all" icon="⚕️" roleID="genezer" field="healer_protection"/>
           <RoleTargets :game="game" :player="player" night="all" icon="🛡️" roleID="heks" field="witch_protection"/>
 
-          <RoleTargets :game="game" :player="player" night="all" icon="🐺️" roleID="weerwolf" field="wolf_target"/>
-          <RoleTargets :game="game" :player="player" night="all" icon="🐺️" roleID="grote_boze_wolf" field="bad_wolf_target"/>
-          <RoleTargets :game="game" :player="player" night="all" icon="🐺️" roleID="witte_weerwolf" field="white_wolf_target"/>
+          <RoleTargets :game="game" :player="player" night="all" icon="🐺️" roleID="weerwolf" field="wolf_target"
+                       action-target="other"/>
+          <RoleTargets :game="game" :player="player" night="all" icon="🐺️" roleID="grote_boze_wolf"
+                       field="bad_wolf_target" action-target="other"/>
+          <RoleTargets :game="game" :player="player" night="all" icon="🐺️" roleID="witte_weerwolf"
+                       field="white_wolf_target" action-target="other"/>
 
           <RoleTargets :game="game" :player="player" night="all" icon="🧪" roleID="heks" field="witch_target"/>
-
-          <RoleTargets :game="game" :player="player" night="all" icon="🐺️" roleID="oerwolf" field="also_werewolf"/>
-<!--          <Role :game="game" :player="player" night="all" icon="👴" roleID="dorpsoudste" field="village_elder_protection"/>-->
-<!--          <Role :game="game" :player="player" night="all" icon="🦊" roleID="vos" field="fox_power"/>-->
-
-          <RoleTargets :game="game" :player="player" night="all" icon="🐀" roleID="fluitspeler" field="rat"/>
+          <RoleTargets :game="game" :player="player" night="all" icon="🐶" roleID="oerwolf" field="also_werewolf"
+                       action-target="other"/>
+          <RoleTargets :game="game" :player="player" night="all" icon="🐀" roleID="fluitspeler" field="rat"
+                       action-target="other"/>
         </span>
       </span>
       <hr>
@@ -74,9 +76,18 @@ function selectRole($event, player: Player, roleId: string) {
     <button @click="game.prev()"><-</button>
     <button @click="game.next()">-></button>
     <hr>
-    <div v-for="player in game.players" :class="(player.alive ? null : 'death') + ' ' + (player.survivedNight(game.players) ? null : 'killed')">
+    <div v-for="player in game.players"
+         :class="(player.alive ? null : 'death') + ' ' + (player.survivedNight(game.players) ? null : 'killed')">
       <input type="checkbox" v-model="player.alive">
-      {{getIcon(player.role)}}{{ player.name}} <span class="right">{{player.effectIcons() }}</span>
+      {{ getIcon(player.role) }}{{ player.name }}
+      <span class="right">
+        {{ player.effectIcons() }}
+        <RoleTargets :game="game" :player="player" night="all" icon="👴" roleID="dorpsoudste"
+                     field="village_elder_protection" action-target="self"/>
+        <RoleTargets :game="game" :player="player" night="all" icon="🦊" roleID="vos" field="fox_power"
+                     action-target="self"/>
+      </span>
+
     </div>
   </div>
   <!--  -->

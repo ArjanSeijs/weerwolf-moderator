@@ -1,5 +1,6 @@
 import {Role} from "./roles";
 import {roleOrder} from "./roleUtil";
+import {b} from "vite/dist/node/types.d-aGj9QkWt";
 
 export enum TimePeriod {
     Day,
@@ -16,6 +17,7 @@ export type GameData = {
     wild_mentor?: boolean
 
     rat?: boolean
+    also_werewolf?: boolean
 
     wolf_target?: boolean
     bad_wolf_target?: boolean
@@ -52,10 +54,11 @@ export class Player {
         if (this.gameData.white_wolf_target) result += "🐺️"
         if (this.gameData.witch_target) result += "🧪"
 
-        // if (this.gameData.village_elder_protection) result += "👴"
-        // if (this.gameData.fox_power) result += "🦊"
+        if (this.gameData.village_elder_protection) result += "👴"
+        if (this.gameData.fox_power) result += "🦊"
 
         if (this.gameData.rat) result += "🐀"
+        if (this.gameData.also_werewolf) result += "🐶"
         if (this.gameData.wild_mentor) result += "🧑‍🏫"
         if (this.gameData.lover) result += "❤️"
         return result
@@ -136,13 +139,21 @@ export class Game {
             this.gameTime.number++
             this.roleIndex = 0
             this.gameTime.period = TimePeriod.Night
-        } else if ((this.gameTime.number === 1 && this.roleIndex === this.firstNightRoles.length)
-            || (this.gameTime.number > 1 && this.roleIndex === this.nightRoles.length)) {
+        } else if (this.__nextNight__()) {
             this.gameTime.period = TimePeriod.Day
+            if (this.gameTime.number === 1) {
+                this.players.filter(p => p.role === "dorpsoudste").forEach(p => p.gameData.village_elder_protection = true)
+                this.players.filter(p => p.role === "vos").forEach(p => p.gameData.fox_power = true)
+            }
             for (let player of this.players) {
                 if (!player.survivedNight(this.players)) player.alive = false
             }
         }
+    }
+
+    private __nextNight__() {
+        return (this.gameTime.number === 1 && this.roleIndex === this.firstNightRoles.length)
+            || (this.gameTime.number > 1 && this.roleIndex === this.nightRoles.length);
     }
 
     prev() {
