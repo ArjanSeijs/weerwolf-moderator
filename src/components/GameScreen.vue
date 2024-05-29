@@ -1,18 +1,11 @@
 <script setup lang="ts">
-import {baseRoles, characterRoles, fullMoonRoles, miscRoles, getIcon} from "@/roles";
 import {ref} from "vue";
 import {Game, GameOptions, Player, TimePeriod} from "@/game";
-import Role from "@/components/game/Role.vue";
+import RoleTargets from "@/components/game/Role.vue";
+import {getIcon} from "@/roleUtil";
 
 const props: { readonly gameOptions?: GameOptions } = defineProps(['gameOptions'])
-
-let gameOptions = props.gameOptions ?? {
-  selectedRoles: baseRoles.concat(...characterRoles).concat(...fullMoonRoles).concat(...miscRoles),
-  players: ['Art', 'Beg', 'Cas', 'Dik', 'Els', 'Fin', 'Gus', 'Hil', 'Ike', 'Jas', 'Kim', 'Lw', 'Mik',
-    'Nil', 'One', 'Pim', 'Que', 'Rik', 'Sus', 'Tim', 'Uru', 'Vie', 'Wil', 'Xan', 'Yas', 'Zil']
-}
-
-const game = ref(new Game(gameOptions))
+const game = ref(new Game(props.gameOptions))
 
 function selectRole($event, player: Player, roleId: string) {
   let input = $event.target as HTMLInputElement
@@ -22,7 +15,7 @@ function selectRole($event, player: Player, roleId: string) {
 
 <template>
   <div class="bg" v-if="game.gameTime.period === TimePeriod.Night && game.getCurrentRole() !== undefined">
-    <h1 class="center" style="margin: 0; width: 100%">
+    <h1 class="center">
       🌑 Night {{ game.gameTime.number }} ({{ game.getProgress() }}) 🌑
     </h1>
     <div class="icon center">{{ game.getCurrentRole().icon }}</div>
@@ -49,24 +42,24 @@ function selectRole($event, player: Player, roleId: string) {
           <span>
           {{ player.effectIcons() }}
           </span>
-          <Role :game="game" :player="player" night="first" icon="❤️" roleID="cupido" field="lover"/>
-          <Role :game="game" :player="player" night="first" icon="🧑‍🏫" roleID="wilde" field="wild_mentor"/>
+          <RoleTargets :game="game" :player="player" night="first" icon="❤️" roleID="cupido" field="lover"/>
+          <RoleTargets :game="game" :player="player" night="first" icon="🧑‍🏫" roleID="wilde" field="wild_mentor"/>
           <!---- Other Nights ---->
-          <Role :game="game" :player="player" night="all" icon="🛌" roleID="slet" field="slut_location"/>
-          <Role :game="game" :player="player" night="all" icon="⚕️" roleID="genezer" field="healer_protection"/>
-          <Role :game="game" :player="player" night="all" icon="🛡️" roleID="heks" field="witch_protection"/>
+          <RoleTargets :game="game" :player="player" night="all" icon="🛌" roleID="slet" field="slut_location"/>
+          <RoleTargets :game="game" :player="player" night="all" icon="⚕️" roleID="genezer" field="healer_protection"/>
+          <RoleTargets :game="game" :player="player" night="all" icon="🛡️" roleID="heks" field="witch_protection"/>
 
-          <Role :game="game" :player="player" night="all" icon="🐺️" roleID="weerwolf" field="wolf_target"/>
-          <Role :game="game" :player="player" night="all" icon="🐺️" roleID="grote_boze_wolf" field="bad_wolf_target"/>
-          <Role :game="game" :player="player" night="all" icon="🐺️" roleID="witte_weerwolf" field="white_wolf_target"/>
+          <RoleTargets :game="game" :player="player" night="all" icon="🐺️" roleID="weerwolf" field="wolf_target"/>
+          <RoleTargets :game="game" :player="player" night="all" icon="🐺️" roleID="grote_boze_wolf" field="bad_wolf_target"/>
+          <RoleTargets :game="game" :player="player" night="all" icon="🐺️" roleID="witte_weerwolf" field="white_wolf_target"/>
 
-          <Role :game="game" :player="player" night="all" icon="🧪" roleID="heks" field="witch_target"/>
+          <RoleTargets :game="game" :player="player" night="all" icon="🧪" roleID="heks" field="witch_target"/>
 
-          <!--          <Role :game="game" :player="player" night="all" icon="🐺️" roleID="oerwolf" field="white_wolf_target"/>-->
-          <!--          <Role :game="game" :player="player" night="all" icon="👴" roleID="dorpsoudste" field="village_elder_protection"/>-->
-          <!--          <Role :game="game" :player="player" night="all" icon="🦊"roleID="vos" field="fox_power"/>-->
+          <RoleTargets :game="game" :player="player" night="all" icon="🐺️" roleID="oerwolf" field="also_werewolf"/>
+<!--          <Role :game="game" :player="player" night="all" icon="👴" roleID="dorpsoudste" field="village_elder_protection"/>-->
+<!--          <Role :game="game" :player="player" night="all" icon="🦊" roleID="vos" field="fox_power"/>-->
 
-          <Role :game="game" :player="player" night="all" icon="🐀" roleID="fluitspeler" field="rat"/>
+          <RoleTargets :game="game" :player="player" night="all" icon="🐀" roleID="fluitspeler" field="rat"/>
         </span>
       </span>
       <hr>
@@ -75,7 +68,7 @@ function selectRole($event, player: Player, roleId: string) {
   <!-- DAY -->
   <div class="bg" v-else-if="game.gameTime.period === TimePeriod.Day">
 
-    <h1 class="center" style="margin: 0; width: 100%">
+    <h1 class="center">
       ☀️ Day {{ game.gameTime.number }} ☀️
     </h1>
     <button @click="game.prev()"><-</button>

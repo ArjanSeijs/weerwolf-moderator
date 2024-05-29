@@ -1,4 +1,5 @@
-import {Role, roleOrder} from "./roles";
+import {Role} from "./roles";
+import {roleOrder} from "./roleUtil";
 
 export enum TimePeriod {
     Day,
@@ -91,6 +92,10 @@ export class Player {
     }
 }
 
+function isFunction(obj: boolean | ((game: Game) => boolean)): obj is (game: Game) => boolean {
+    return typeof obj !== "boolean";
+}
+
 export type GameOptions = { selectedRoles: Array<Role>, players: Array<string> };
 
 export class Game {
@@ -99,7 +104,7 @@ export class Game {
     players: Array<Player>
     private roleIndex: number
     private readonly firstNightRoles: Role[];
-    private readonly nightRoles: Role[];
+    private nightRoles: Role[];
 
     constructor(gameOptions: GameOptions) {
         this.gameOptions = gameOptions
@@ -110,6 +115,10 @@ export class Game {
         let compareFn = (a: Role, b: Role) => roleOrder.indexOf(a.id) - roleOrder.indexOf(b.id);
         this.firstNightRoles = gameOptions.selectedRoles.filter(role => role.firstNight).sort(compareFn);
         this.nightRoles = gameOptions.selectedRoles.filter(role => role.night).sort(compareFn);
+    }
+
+    __updateNightRoles__() {
+        this.nightRoles = this.gameOptions.selectedRoles.filter(role => isFunction(role.night) ? role.night(this) : role.night)
     }
 
     next() {
@@ -123,6 +132,7 @@ export class Game {
             for (let player of this.players) {
                 player.nextNight()
             }
+            this.__updateNightRoles__()
             this.gameTime.number++
             this.roleIndex = 0
             this.gameTime.period = TimePeriod.Night
