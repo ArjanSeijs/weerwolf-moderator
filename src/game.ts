@@ -1,6 +1,5 @@
 import {Role} from "./roles";
 import {roleOrder} from "./roleUtil";
-import {b} from "vite/dist/node/types.d-aGj9QkWt";
 
 export enum TimePeriod {
     Day,
@@ -93,6 +92,23 @@ export class Player {
         this.gameData.witch_protection = false
         this.gameData.slut_location = false
     }
+
+    toJSON() : any {
+        return {
+            name: this.name,
+            role: this.role,
+            alive: this.alive,
+            gameData: this.gameData,
+        }
+    }
+
+    static fromJSON(json: any): Player {
+        let player = new Player(json.name)
+        player.alive = json.alive
+        player.gameData = json.gameData
+        player.role = json.role
+        return player
+    }
 }
 
 function isFunction(obj: boolean | ((game: Game) => boolean)): obj is (game: Game) => boolean {
@@ -106,7 +122,7 @@ export class Game {
     gameTime: GameTime
     players: Array<Player>
     private roleIndex: number
-    private readonly firstNightRoles: Role[];
+    private firstNightRoles: Role[];
     private nightRoles: Role[];
 
     constructor(gameOptions: GameOptions) {
@@ -149,6 +165,7 @@ export class Game {
                 if (!player.survivedNight(this.players)) player.alive = false
             }
         }
+        this.save()
     }
 
     private __nextNight__() {
@@ -158,6 +175,7 @@ export class Game {
 
     prev() {
         if (this.roleIndex > 0) this.roleIndex--;
+        this.save()
     }
 
     getCurrentRole(): Role | undefined {
@@ -170,5 +188,35 @@ export class Game {
 
     getPlayersWithRole(roleId: string): Player[] {
         return this.players.filter(player => player.role === roleId);
+    }
+
+    toJSON(): any {
+        return {
+            gameOptions: this.gameOptions,
+            gameTime: this.gameTime,
+            players: this.players.map(p => p.toJSON()),
+            roleIndex: this.roleIndex,
+            firstNightRoles: this.firstNightRoles,
+            nightRoles: this.nightRoles
+        }
+    }
+
+    setValuesFromJson(json : any) {
+        this.roleIndex = json.roleIndex;
+        this.gameTime = json.gameTime
+        this.players = json.players.map((player : any) => Player.fromJSON(player))
+        this.firstNightRoles = json.firstNightRoles
+        this.nightRoles = json.nightRoles
+    }
+
+    save() {
+        let json = this.toJSON()
+        localStorage.setItem("game", JSON.stringify(json))
+    }
+
+    static fromJSON(json: any) {
+        let game = new Game(json.gameOptions)
+        game.setValuesFromJson(json)
+        return game
     }
 }

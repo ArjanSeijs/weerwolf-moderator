@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import {ref} from "vue";
+import {Ref, ref} from "vue";
 import {Game, GameOptions, Player, TimePeriod} from "@/game";
 import RoleTargets from "@/components/game/RoleTargets.vue";
 import {getIcon} from "@/roleUtil";
 
-const props: { readonly gameOptions?: GameOptions } = defineProps(['gameOptions'])
-const game = ref(new Game(props.gameOptions))
+const {game1} = defineProps<{ game1 : Game }>()
+const game = ref(game1)
+// const game = ref(new Game(props.gameOptions))
 
 function selectRole($event, player: Player, roleId: string) {
   let input = $event.target as HTMLInputElement
@@ -25,7 +26,7 @@ function selectRole($event, player: Player, roleId: string) {
     <button @click="game.next()">-></button>
     <hr>
 
-    <div v-for="player in game.players.filter(p => p.alive)">
+    <div v-for="player in game.players.filter((p : Player) => p.alive)">
       <span class="player-selector">
         <span v-if="game.gameTime.number === 1 && game.getCurrentRole().id !== 'dief'">
         <input type="checkbox"
