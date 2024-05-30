@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import {Ref, ref} from "vue";
-import {Game, GameOptions, Player, TimePeriod} from "@/game";
+import {ref} from "vue";
+import {Game, Player, TimePeriod} from "@/game";
 import RoleTargets from "@/components/game/RoleTargets.vue";
 import {getIcon} from "@/roleUtil";
 

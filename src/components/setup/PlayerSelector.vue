@@ -2,7 +2,8 @@
 import PlayerInput from "@/components/setup/PlayerInput.vue";
 import {Ref, UnwrapRef, ref,} from "vue";
 
-let players: Ref<UnwrapRef<string[]>> = ref([])
+let parse = JSON.parse(localStorage.getItem('players'));
+let players: Ref<UnwrapRef<string[]>> = ref(parse ?? [])
 
 function addPlayer() {
   let personElm = document.getElementById("player-name") as HTMLInputElement
@@ -14,6 +15,7 @@ function addPlayer() {
     players.value.push(personElm.value)
     personElm.value = ""
   }
+  localStorage.setItem('players', JSON.stringify(players.value))
 }
 
 function removePlayer(name: string) {
@@ -21,6 +23,7 @@ function removePlayer(name: string) {
   if (index > -1) {
     players.value.splice(index, 1)
   }
+  localStorage.setItem('players', JSON.stringify(players.value))
 }
 
 defineExpose({players})

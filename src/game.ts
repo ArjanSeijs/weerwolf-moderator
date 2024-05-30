@@ -112,7 +112,7 @@ export class Player {
 }
 
 function isFunction(obj: boolean | ((game: Game) => boolean)): obj is (game: Game) => boolean {
-    return typeof obj !== "boolean";
+    return typeof obj === "function";
 }
 
 export type GameOptions = { selectedRoles: Array<Role>, players: Array<string> };

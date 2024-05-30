@@ -1,5 +1,5 @@
 <script setup>
-import SetupScreen from "@/components/setup/SetupScreen.vue";
+import SetupScreen from "@/components/SetupScreen.vue";
 </script>
 
 <template>
