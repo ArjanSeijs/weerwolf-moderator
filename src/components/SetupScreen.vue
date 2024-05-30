@@ -4,14 +4,17 @@ import PlayerSelector from "@/components/setup/PlayerSelector.vue";
 import {createApp, ref} from "vue";
 import GameScreen from "@/components/GameScreen.vue";
 import {Game} from "@/game";
+import {Role} from "@/roles";
+import {roleOrder} from "@/roleUtil";
 
 const RRolePicker = ref(null)
 const RPlayerSelector = ref(null)
 
 function startGame() {
+  let compareFn = (a: Role, b: Role) => roleOrder.indexOf(a.id) - roleOrder.indexOf(b.id);
   let gameOptions = {
     players: [...RPlayerSelector.value.players],
-    selectedRoles: [...RRolePicker.value.selectedRoles()]
+    selectedRoles: [...RRolePicker.value.selectedRoles()].sort(compareFn)
   };
 
   if (gameOptions.players.length === 0) return alert('No players!')
@@ -22,8 +25,17 @@ function startGame() {
 
 function loadGame() {
   let json = JSON.parse(localStorage.getItem('game'));
-  const game = Game.fromJSON(json)
-  createApp(GameScreen, {game1: game}).mount('#main')
+  if (json === null) {
+    alert("No game loaded")
+    return
+  }
+  try {
+    const game = Game.fromJSON(json)
+    createApp(GameScreen, {game1: game}).mount('#main')
+  } catch (e) {
+    console.error(e)
+    alert("Something went wrong with loading")
+  }
 }
 </script>
 

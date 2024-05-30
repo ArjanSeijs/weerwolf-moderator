@@ -3,11 +3,7 @@ import SetupScreen from "@/components/SetupScreen.vue";
 </script>
 
 <template>
-  <header>
-    <hr/>
-  </header>
-
-  <main id="main">
+  <main id="main" class="w-100">
     <SetupScreen/>
   </main>
 </template>

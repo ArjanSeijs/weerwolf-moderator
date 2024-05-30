@@ -131,9 +131,8 @@ export class Game {
         this.players = gameOptions.players.map((name) => new Player(name))
         this.roleIndex = 0
 
-        let compareFn = (a: Role, b: Role) => roleOrder.indexOf(a.id) - roleOrder.indexOf(b.id);
-        this.firstNightRoles = gameOptions.selectedRoles.filter(role => role.firstNight).sort(compareFn);
-        this.nightRoles = gameOptions.selectedRoles.filter(role => role.night).sort(compareFn);
+        this.firstNightRoles = gameOptions.selectedRoles.filter(role => role.firstNight)
+        this.nightRoles = gameOptions.selectedRoles.filter(role => role.night)
     }
 
     __updateNightRoles__() {

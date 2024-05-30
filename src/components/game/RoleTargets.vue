@@ -22,8 +22,8 @@ function doRender() {
 </script>
 
 <template>
-  <span v-if="doRender()">
-  <label :for="field+'_'+player.name">|{{ icon }}</label>
+  <span v-if="doRender()" class="float-end border h-100">
+  <label :for="field+'_'+player.name">{{ icon }}</label>
   <input type="checkbox"
          :id="field+'_'+player.name"
          :checked="!!player.gameData[field]"
