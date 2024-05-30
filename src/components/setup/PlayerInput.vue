@@ -4,7 +4,7 @@ defineEmits(['remove'])
 </script>
 
 <template>
-  <span>{{ name }} <button @click="$emit('remove',name)">X</button></span><br>
+  <span><button type="button" class="btn btn-light" @click="$emit('remove',name)"><i class="bi bi-trash"></i></button>&nbsp; {{ name }} </span><br>
 </template>
 
 <style scoped>

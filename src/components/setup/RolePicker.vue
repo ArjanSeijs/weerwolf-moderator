@@ -49,34 +49,46 @@ defineExpose({selectedRoles})
 
 <template>
   <h1>Base game Roles</h1>
-  <div v-for="role in baseRolesRef">
-    <RoleInput :role="role"></RoleInput>
+  <div class="d-flex flex-wrap">
+    <div v-for="role in baseRolesRef" class="border col-12 col-sm-6 col-lg-4">
+      <RoleInput :role="role"></RoleInput>
+    </div>
   </div>
 
   <h1>Characters in Wakefield</h1>
-  <div v-for="role in characterRolesRef">
-    <RoleInput :role="role"></RoleInput>
+  <div class="d-flex flex-wrap">
+    <div v-for="role in characterRolesRef" class="border col-12 col-sm-6 col-lg-4">
+      <RoleInput :role="role"></RoleInput>
+    </div>
   </div>
 
   <h1>Full Moon</h1>
-  <div v-for="role in fullMoonRolesRef">
-    <RoleInput :role="role"></RoleInput>
+  <div class="d-flex flex-wrap">
+    <div v-for="role in fullMoonRolesRef" class="border col-12 col-sm-6 col-lg-4">
+      <RoleInput :role="role"></RoleInput>
+    </div>
   </div>
 
   <h1>Miscellaneous Roles</h1>
-  <div v-for="role in miscRolesRef">
-    <RoleInput :role="role"></RoleInput>
-  </div>
-
-  <div v-if="customRoles.length > 0">
-    <h1>Custom Roles</h1>
-    <div v-for="role in customRoles">
-      <CustomRoleInput :role="role" @remove="removeRole"></CustomRoleInput>
+  <div class="d-flex flex-wrap">
+    <div v-for="role in miscRolesRef" class="border col-12 col-sm-6 col-lg-4">
+      <RoleInput :role="role"></RoleInput>
     </div>
   </div>
-  <input type="text" placeholder="Custom Role" v-model="customRoleInput">
-  <button @click="addRole()">+</button>
 
+
+  <h1>Custom Roles</h1>
+  <div class="d-flex flex-wrap">
+    <div v-for="role in customRoles" class="border col-12 col-sm-6 col-lg-4">
+      <CustomRoleInput :role="role" @remove="removeRole"></CustomRoleInput>
+    </div>
+    <div class="border col-12 col-sm-6 col-lg-4">
+      <div class="input-group w-100">
+        <input type="text" placeholder="Custom Role" v-model="customRoleInput" class="form-control">
+        <button class="float-end btn btn-primary" @click="addRole()"><i class="bi bi-plus"></i></button>
+      </div>
+    </div>
+  </div>
 </template>
 
 <style scoped>

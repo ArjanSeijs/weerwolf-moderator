@@ -7,12 +7,13 @@ let players: Ref<UnwrapRef<string[]>> = ref(parse ?? [])
 
 function addPlayer() {
   let personElm = document.getElementById("player-name") as HTMLInputElement
-  if (personElm.value.length <= 0) return
-  if (personElm.value === "debug") {
+  let name = personElm.value.trim();
+  if (name.length <= 0) return
+  if (name === "debug") {
     for (let i = 0; i < 26; i++) players.value.push(`Player ${i}`)
   }
-  if (players.value.every(value => value !== personElm.value)) {
-    players.value.push(personElm.value)
+  if (players.value.every(value => value !== name)) {
+    players.value.push(name)
     personElm.value = ""
   }
   localStorage.setItem('players', JSON.stringify(players.value))
@@ -31,11 +32,15 @@ defineExpose({players})
 
 <template>
   <h1>Players</h1>
-  <div v-for="name in players">
-    <PlayerInput :name="name" @remove="removePlayer"></PlayerInput>
+  <div class="d-flex flex-wrap">
+    <div v-for="name in players" class="col-12 col-sm-6 col-lg-4">
+      <PlayerInput :name="name" @remove="removePlayer"></PlayerInput>
+    </div>
   </div>
-  <input type="text" placeholder="Name" id="player-name">
-  <button @click="addPlayer">+</button>
+  <div class="input-group">
+    <input type="text" placeholder="Name" id="player-name" class="form-control">
+    <button type="button" class="btn btn-light" @click="addPlayer">+</button>
+  </div>
 </template>
 
 <style scoped>

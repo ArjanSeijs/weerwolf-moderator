@@ -3,19 +3,15 @@ import SetupScreen from "@/components/SetupScreen.vue";
 </script>
 
 <template>
-<!--  <header>-->
+  <header>
+    <hr/>
+  </header>
 
-<!--  </header>-->
-
-  <main id="main" class="center">
+  <main id="main">
     <SetupScreen/>
   </main>
 </template>
 
 <style scoped>
-center {
-  margin: auto;
-  width: 50%;
-}
 </style>
 

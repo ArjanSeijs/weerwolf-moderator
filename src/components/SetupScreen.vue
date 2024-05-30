@@ -17,13 +17,13 @@ function startGame() {
   if (gameOptions.players.length === 0) return alert('No players!')
   if (gameOptions.selectedRoles.length === 0) return alert('No roles selected!')
   const game = new Game(gameOptions)
-  createApp(GameScreen, {game1:game}).mount('#main')
+  createApp(GameScreen, {game1: game}).mount('#main')
 }
 
 function loadGame() {
   let json = JSON.parse(localStorage.getItem('game'));
   const game = Game.fromJSON(json)
-  createApp(GameScreen, {game1:game}).mount('#main')
+  createApp(GameScreen, {game1: game}).mount('#main')
 }
 </script>
 
@@ -31,8 +31,10 @@ function loadGame() {
   <RolePicker ref="RRolePicker"/>
   <PlayerSelector ref="RPlayerSelector"/>
   <!--  //TODO custom role order-->
-  <button @click="startGame()">Start Game</button>
-  <button @click="loadGame()">Load Game</button>
+  <div class="p-3 d-flex flex-wrap justify-content-center">
+    <button type="button" class="btn btn-primary" @click="startGame()">Start Game</button>&nbsp;
+    <button type="button" class="btn btn-primary" @click="loadGame()">Load Game</button>
+  </div>
 </template>
 
 <style scoped>

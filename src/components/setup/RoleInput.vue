@@ -10,9 +10,14 @@ function select($event, role: { selected: boolean, role: Role }) {
 </script>
 
 <template>
-  <input type="checkbox" :name="role.role.name" :id="role.role.id" :checked="role.selected"
-         @click="select($event, role)">
-  <label :for="role.role.id">{{ role.role.icon }} {{ role.role.name }} </label><br>
+  <div class="input-group">
+    <label class="form-control" :for="role.role.id">{{ role.role.icon }} {{ role.role.name }} </label>
+    <div class="input-group-text">
+      <input class="form-check-input" type="checkbox" :name="role.role.name" :id="role.role.id"
+             :checked="role.selected"
+             @click="select($event, role)">
+    </div>
+  </div>
 </template>
 
 <style scoped>
