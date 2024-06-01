@@ -7,6 +7,8 @@ function select($event, role: { selected: boolean, role: Role }) {
   let checkbox = $event.target as HTMLInputElement;
   role.selected = checkbox.checked;
 }
+
+defineEmits(['clicked'])
 </script>
 
 <template>
@@ -15,7 +17,7 @@ function select($event, role: { selected: boolean, role: Role }) {
     <div class="input-group-text">
       <input class="form-check-input" type="checkbox" :name="role.role.name" :id="role.role.id"
              :checked="role.selected"
-             @click="select($event, role)">
+             @click="select($event, role);$emit('clicked');">
     </div>
   </div>
 </template>

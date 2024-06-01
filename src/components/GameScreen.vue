@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import {ref} from "vue";
+import {createApp, ref} from "vue";
 import {Game, Player, TimePeriod} from "@/game";
 import RoleTargets from "@/components/game/RoleTargets.vue";
-import {getIcon} from "@/roleUtil";
+import App from "@/App.vue";
 
 const {game1} = defineProps<{ game1: Game }>()
 const game = ref(game1)
@@ -11,11 +11,21 @@ function selectRole($event, player: Player, roleId: string) {
   let input = $event.target as HTMLInputElement
   player.role = input.checked ? roleId : null
 }
+
+function back() {
+  game.value.save()
+  const app = createApp(App)
+  app.mount("#app")
+}
 </script>
 
 <template>
+  <div class="float-end fs-3 top-0 z-3 position-sticky p-2" style="right: 0;" >
+    <button type="button" class="btn btn-danger" title="Back to main menu" @click="back()"><i class="bi bi-box-arrow-left"></i></button>
+  </div>
+
   <div v-if="game.gameTime.period === TimePeriod.Night && game.getCurrentRole() !== undefined">
-    <div class="head align-content-center">
+    <div class="head text-center">
       <h1 class="text-center">
         🌑 Night {{ game.gameTime.number }} ({{ game.getProgress() }}) 🌑
       </h1>
@@ -23,13 +33,13 @@ function selectRole($event, player: Player, roleId: string) {
       <br>
       <div class="text-center fs-3"> {{ game.getCurrentRole().name }}</div>
       <div class="text-center align-content-center align-items-center">
-      <button class="btn btn-light" type="button" @click="game.prev()"><-</button>
-      <button class="btn btn-light" type="button" @click="game.next()">-></button>
+        <button class="btn btn-light" type="button" @click="game.prev()"><i class="bi bi-arrow-left"></i></button>
+        <button class="btn btn-light" type="button" @click="game.next()"><i class="bi bi-arrow-right"></i></button>
       </div>
-      <hr>
     </div>
 
-    <div v-for="player in game.players.filter((p : Player) => p.alive)" class="h-100 d-flex flex-wrap fs-5 border">
+    <div class="body-container">
+    <div v-for="player in game.players.filter((p : Player) => p.alive)" class="h-100 d-flex flex-wrap player-selector">
       <div class="col-8 col-sm-9">
       <span v-if="game.gameTime.number === 1 && game.getCurrentRole().id !== 'dief'" class="">
         <input type="checkbox"
@@ -38,7 +48,7 @@ function selectRole($event, player: Player, roleId: string) {
                @click="selectRole($event,player,game.getCurrentRole().id)"/>
       </span>
         <span :class="player.role === game.getCurrentRole().id ? 'selected' : ''">
-        {{ getIcon(player.role) }} {{ player.name }}
+        {{ player.getIcon() }} {{ player.name }}
       </span>
         &nbsp;
         <span class="fs-6">
@@ -47,7 +57,7 @@ function selectRole($event, player: Player, roleId: string) {
       </div>
       <div class="col-4 col-sm-3 fs-6">
         <RoleTargets :game="game" :player="player" night="first" icon="❤️" roleID="cupido" field="lover"/>
-        <RoleTargets :game="game" :player="player" night="first" icon="🧑‍🏫" roleID="wilde" field="wild_mentor"
+        <RoleTargets :game="game" :player="player" night="first" icon="👨‍🎓" roleID="wilde" field="wild_mentor"
                      action-target="other"/>
         <!---- Other Nights ---->
         <RoleTargets :game="game" :player="player" night="all" icon="🛌" roleID="slet" field="slut_location"/>
@@ -68,19 +78,22 @@ function selectRole($event, player: Player, roleId: string) {
                      action-target="other"/>
       </div>
     </div>
+    </div>
   </div>
   <!-- DAY -->
   <div v-else-if="game.gameTime.period === TimePeriod.Day">
-    <h1>
+    <div class="head text-center">
+    <h1 class="text-center">
       ☀️ Day {{ game.gameTime.number }} ☀️
     </h1>
-    <button @click="game.prev()"><-</button>
-    <button @click="game.next()">-></button>
-    <hr>
+    <button class="btn btn-light" type="button" @click="game.prev()"><i class="bi bi-arrow-left"></i></button>
+    <button class="btn btn-light" type="button" @click="game.next()"><i class="bi bi-arrow-right"></i></button>
+    </div>
+    <div class="body-container">
     <div v-for="player in game.players"
-         :class="(player.alive ? null : 'death') + ' ' + (player.survivedNight(game.players) ? null : 'killed')">
+         :class="(player.alive ? null : 'death') + ' ' + (player.survivedNight(game.players) ? null : 'killed') + ' player-selector'">
       <input type="checkbox" v-model="player.alive">
-      {{ getIcon(player.role) }}{{ player.name }}
+      {{ player.getIcon() }}{{ player.name }}
       <span>
         {{ player.effectIcons() }}
         <RoleTargets :game="game" :player="player" night="all" icon="👴" roleID="dorpsoudste"
@@ -89,6 +102,7 @@ function selectRole($event, player: Player, roleId: string) {
                      action-target="self"/>
       </span>
 
+    </div>
     </div>
   </div>
   <!--  -->
@@ -111,10 +125,33 @@ function selectRole($event, player: Player, roleId: string) {
   color: green;
 }
 
+.player-selector {
+  border-radius: 5px;
+  padding: 0.2em;
+  font-size: 1.25rem
+}
+
+.player-selector:nth-child(even) {
+  background-color: whitesmoke;
+}
+
+.player-selector:nth-child(odd) {
+  background-color: lavender;
+}
+
 .head {
-  position: -webkit-sticky; /* Safari */
   position: sticky;
   top: 0;
-  background-color: white;
+  background-color: beige;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+  padding: 1em;
+}
+
+.body-container {
+  //padding: 1em;
+  background-color: beige;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
 }
 </style>

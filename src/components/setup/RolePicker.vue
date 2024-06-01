@@ -10,15 +10,16 @@ const fullMoonRolesRef = getRolesRef(fullMoonRoles)
 const miscRolesRef = getRolesRef(miscRoles)
 const customRoles = getRolesRef([])
 
-const customRoleInput = ref("")
+const customRoleInput = ref<string>("")
 
 type roleSelection = { role: Role, selected: boolean };
 
 function getRolesRef(roles: Array<Role>): Ref<UnwrapRef<roleSelection[]>> {
+  let saved = localStorage.getItem("roles") ?? []
   let value = roles
-      .map(role => ({role: role, selected: false}))
+      .map(role => ({role: role, selected: saved.indexOf(role.id) > -1}))
       .sort((a, b) => a.role.name.localeCompare(b.role.name));
-  return ref(value)
+  return ref<roleSelection[]>(value)
 }
 
 function addRole() {
@@ -35,11 +36,14 @@ function removeRole(name: string) {
   }
 }
 
-function selectedRoles(): Array<Role> {
-  let newVar = [...baseRolesRef.value, ...characterRolesRef.value, ...fullMoonRolesRef.value, ...miscRolesRef.value, ...customRoles.value];
-  return newVar
+function saveSelection() {
+  localStorage.setItem("roles", JSON.stringify(selectedRoles().map(r => r.id)))
+}
+
+function selectedRoles(): Role[] {
+  return [...baseRolesRef.value, ...characterRolesRef.value, ...fullMoonRolesRef.value, ...miscRolesRef.value, ...customRoles.value]
       .map(role => ({...role}))
-      .map(role => ({role: {...role.role}, selected: role.selected}))
+      .map(role => ({role: {...role.role}, selected: role.selected}) as { role: Role, selected: boolean })
       .filter(role => role.selected)
       .map(role => role.role)
 }
@@ -51,28 +55,28 @@ defineExpose({selectedRoles})
   <h1>Base game Roles</h1>
   <div class="d-flex flex-wrap">
     <div v-for="role in baseRolesRef" class="border col-12 col-sm-6 col-lg-4">
-      <RoleInput :role="role"></RoleInput>
+      <RoleInput :role="role" @clicked="saveSelection()"></RoleInput>
     </div>
   </div>
 
   <h1>Characters in Wakefield</h1>
   <div class="d-flex flex-wrap">
     <div v-for="role in characterRolesRef" class="border col-12 col-sm-6 col-lg-4">
-      <RoleInput :role="role"></RoleInput>
+      <RoleInput :role="role" @clicked="saveSelection()"></RoleInput>
     </div>
   </div>
 
   <h1>Full Moon</h1>
   <div class="d-flex flex-wrap">
     <div v-for="role in fullMoonRolesRef" class="border col-12 col-sm-6 col-lg-4">
-      <RoleInput :role="role"></RoleInput>
+      <RoleInput :role="role" @clicked="saveSelection()"></RoleInput>
     </div>
   </div>
 
   <h1>Miscellaneous Roles</h1>
   <div class="d-flex flex-wrap">
     <div v-for="role in miscRolesRef" class="border col-12 col-sm-6 col-lg-4">
-      <RoleInput :role="role"></RoleInput>
+      <RoleInput :role="role" @clicked="saveSelection()"></RoleInput>
     </div>
   </div>
 

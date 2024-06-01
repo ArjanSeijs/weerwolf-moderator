@@ -1,5 +1,5 @@
 import {Role} from "./roles";
-import {roleOrder} from "./roleUtil";
+import {getIcon, roleOrder} from "./roleUtil";
 
 export enum TimePeriod {
     Day,
@@ -48,18 +48,21 @@ export class Player {
         if (this.gameData.healer_protection) result += "⚕️"
         if (this.gameData.witch_protection) result += "🛡️"
 
-        if (this.gameData.wolf_target) result += "🐺️"
-        if (this.gameData.bad_wolf_target) result += "🐺️"
-        if (this.gameData.white_wolf_target) result += "🐺️"
+        if (this.gameData.wolf_target || this.gameData.bad_wolf_target || this.gameData.white_wolf_target) result += "🐺️"
         if (this.gameData.witch_target) result += "🧪"
 
         if (this.gameData.village_elder_protection) result += "👴"
         if (this.gameData.fox_power) result += "🦊"
 
         if (this.gameData.rat) result += "🐀"
-        if (this.gameData.also_werewolf) result += "🐶"
-        if (this.gameData.wild_mentor) result += "🧑‍🏫"
+        if (this.gameData.wild_mentor) result += "👨‍🎓"
         if (this.gameData.lover) result += "❤️"
+        return result
+    }
+
+    getIcon() {
+        let result = getIcon(this.role)
+        if (this.gameData.also_werewolf) result += "🐶"
         return result
     }
 
@@ -93,7 +96,7 @@ export class Player {
         this.gameData.slut_location = false
     }
 
-    toJSON() : any {
+    toJSON(): any {
         return {
             name: this.name,
             role: this.role,
@@ -200,10 +203,10 @@ export class Game {
         }
     }
 
-    setValuesFromJson(json : any) {
+    setValuesFromJson(json: any) {
         this.roleIndex = json.roleIndex;
         this.gameTime = json.gameTime
-        this.players = json.players.map((player : any) => Player.fromJSON(player))
+        this.players = json.players.map((player: any) => Player.fromJSON(player))
         this.firstNightRoles = json.firstNightRoles
         this.nightRoles = json.nightRoles
     }

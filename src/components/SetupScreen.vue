@@ -3,12 +3,12 @@ import RolePicker from "@/components/setup/RolePicker.vue";
 import PlayerSelector from "@/components/setup/PlayerSelector.vue";
 import {createApp, ref} from "vue";
 import GameScreen from "@/components/GameScreen.vue";
-import {Game} from "@/game";
+import {Game, Player} from "@/game";
 import {Role} from "@/roles";
 import {roleOrder} from "@/roleUtil";
 
-const RRolePicker = ref(null)
-const RPlayerSelector = ref(null)
+const RRolePicker = ref<{selectedRoles:() => Role[]}>(null)
+const RPlayerSelector = ref<{players:Player[]}>(null)
 
 function startGame() {
   let compareFn = (a: Role, b: Role) => roleOrder.indexOf(a.id) - roleOrder.indexOf(b.id);
@@ -40,12 +40,14 @@ function loadGame() {
 </script>
 
 <template>
+  <div class="p-3">
   <RolePicker ref="RRolePicker"/>
   <PlayerSelector ref="RPlayerSelector"/>
   <!--  //TODO custom role order-->
   <div class="p-3 d-flex flex-wrap justify-content-center">
     <button type="button" class="btn btn-primary" @click="startGame()">Start Game</button>&nbsp;
     <button type="button" class="btn btn-primary" @click="loadGame()">Load Game</button>
+  </div>
   </div>
 </template>
 
