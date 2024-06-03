@@ -1,5 +1,5 @@
 import {Role} from "./roles";
-import {getIcon, roleOrder} from "./roleUtil";
+import {getIcon, getRoleFromId} from "./roleUtil";
 
 export enum TimePeriod {
     Day,
@@ -198,8 +198,8 @@ export class Game {
             gameTime: this.gameTime,
             players: this.players.map(p => p.toJSON()),
             roleIndex: this.roleIndex,
-            firstNightRoles: this.firstNightRoles,
-            nightRoles: this.nightRoles
+            firstNightRoles: this.firstNightRoles.map(role => role.id),
+            nightRoles: this.nightRoles.map(role => role.id)
         }
     }
 
@@ -207,8 +207,8 @@ export class Game {
         this.roleIndex = json.roleIndex;
         this.gameTime = json.gameTime
         this.players = json.players.map((player: any) => Player.fromJSON(player))
-        this.firstNightRoles = json.firstNightRoles
-        this.nightRoles = json.nightRoles
+        this.firstNightRoles = json.firstNightRoles.map((role : string) => getRoleFromId(role))
+        this.nightRoles = json.nightRoles.map((role : string) => getRoleFromId(role))
     }
 
     save() {

@@ -196,7 +196,8 @@ export let characterRoles: Array<Role> = [
         name: "Toneelspeler",
         icon: "🤵",
         firstNight: true,
-        night: (game) => game.gameTime.number <= 4
+        night: (game) => game.gameTime.number <= 4,
+        description : "Kiest een overgebleven rol in het midden."
     },  // Choose one of three cards (no werewolf). Plays role untill next night. Only role once
     {
         id: "sektarier",
@@ -228,7 +229,8 @@ export let miscRoles: Array<Role> = [
         name: "Witte Weerwolf",
         icon: "🐺️",
         firstNight: true,
-        night: (game) => game.gameTime.number % 2 === 1
+        night: (game) => game.gameTime.number % 2 === 1,
+        description: "Eet een andere weerwolf op"
     }, // Wolf
     {
         id: "beer",
