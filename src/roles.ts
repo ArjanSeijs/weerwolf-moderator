@@ -6,7 +6,6 @@ export type Role = {
     firstNight: boolean
     night: boolean | ((game: Game) => boolean)
     id: string
-    description?: string
 }
 
 //https://www.youtube.com/watch?v=AjMsrWGKPGI
@@ -175,7 +174,7 @@ export let characterRoles: Array<Role> = [
         name: "Grote Boze Wolf ",
         icon: "🐺",
         firstNight: true,
-        night: (game) => game.players.some(p => p.role === "weerwolf" && !p.alive)
+        night: (game) => !game.players.some(p => (p.role === "weerwolf" || p.role === "wilde") && !p.alive)
     },  // Can kill another player until werewolf is dead.
     {
         id: "zigeunerin",
@@ -197,7 +196,6 @@ export let characterRoles: Array<Role> = [
         icon: "🤵",
         firstNight: true,
         night: (game) => game.gameTime.number <= 4,
-        description : "Kiest een overgebleven rol in het midden."
     },  // Choose one of three cards (no werewolf). Plays role untill next night. Only role once
     {
         id: "sektarier",
@@ -206,13 +204,6 @@ export let characterRoles: Array<Role> = [
         firstNight: false,
         night: false
     },    // Kill other half
-    {
-        id: "omroeper",
-        name: "Omroeper",
-        icon: "🎙️",
-        firstNight: false,
-        night: false
-    },  // Something with card
 ]
 
 // == Homebrew & Misc ==
@@ -230,7 +221,6 @@ export let miscRoles: Array<Role> = [
         icon: "🐺️",
         firstNight: true,
         night: (game) => game.gameTime.number % 2 === 1,
-        description: "Eet een andere weerwolf op"
     }, // Wolf
     {
         id: "beer",

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {createApp, ref} from "vue";
+import {createApp, onMounted, ref} from "vue";
 import {Game, Player, TimePeriod} from "@/game";
 import RoleTargets from "@/components/game/RoleTargets.vue";
 import App from "@/App.vue";
@@ -17,28 +17,40 @@ function back() {
   const app = createApp(App)
   app.mount("#app")
 }
+
+onMounted(() => {
+  scrollTo({top:0})
+  console.log('Mounted')
+})
 </script>
 
 <template>
-  <div class="float-end fs-3 top-0 z-3 position-sticky p-2" style="right: 0;">
-    <button type="button" class="btn btn-danger" title="Back to main menu" @click="back()">
-      <i class="bi bi-box-arrow-left"></i></button>
-  </div>
 
   <div v-if="game.gameTime.period === TimePeriod.Night && game.getCurrentRole() !== undefined">
-    <div class="head text-center">
-      <h1 class="text-center">
-        🌑 Night {{ game.gameTime.number }} ({{ game.getProgress() }}) 🌑
-      </h1>
-      <div class="text-center fs-1">{{ game.getCurrentRole().icon }}</div>
-      <div class="text-center fs-3"> {{ game.getCurrentRole().name }}</div>
-      <div v-if="game.getCurrentRole().description" class="text-center" style="font-size: 0.85rem">
-        {{ game.getCurrentRole().description }}
-      </div>
-      <br v-else/>
-      <div class="text-center align-content-center align-items-center">
-        <button class="btn btn-light" type="button" @click="game.prev()"><i class="bi bi-arrow-left"></i></button>
-        <button class="btn btn-light" type="button" @click="game.next()"><i class="bi bi-arrow-right"></i></button>
+
+    <div class="head">
+      <div class="head-bg text-center">
+        <h1 class="text-center">
+          🌑 Nacht {{ game.gameTime.number }} ({{ game.getProgress() }}) 🌑
+        </h1>
+        <div class="text-center fs-1">{{ game.getCurrentRole().icon }}</div>
+        <div class="text-center fs-3"> {{ game.getCurrentRole().name }}</div>
+        <div class="text-center" style="font-size: 0.85rem">
+          {{ $t(game.getCurrentRole().id + '.description') }}
+        </div>
+        <div class="d-flex">
+          <div class="col-1">
+
+          </div>
+          <div class="text-center align-content-center align-items-center col-10">
+            <button class="btn btn-light" type="button" @click="game.prev()"><i class="bi bi-arrow-left"></i></button>
+            <button class="btn btn-light" type="button" @click="game.next()"><i class="bi bi-arrow-right"></i></button>
+          </div>
+          <div class="col-1">
+            <button type="button" class="btn btn-danger" title="Back to main menu" @click="back()">
+              <i class="bi bi-box-arrow-left"></i></button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -91,7 +103,7 @@ function back() {
   <div v-else-if="game.gameTime.period === TimePeriod.Day">
     <div class="head text-center">
       <h1 class="text-center">
-        ☀️ Day {{ game.gameTime.number }} ☀️
+        ☀️ Dag {{ game.gameTime.number }} ☀️
       </h1>
       <button class="btn btn-light" type="button" @click="game.prev()"><i class="bi bi-arrow-left"></i></button>
       <button class="btn btn-light" type="button" @click="game.next()"><i class="bi bi-arrow-right"></i></button>
@@ -149,6 +161,10 @@ function back() {
 .head {
   position: sticky;
   top: 0;
+  background-color: white;
+}
+
+.head-bg {
   background-color: beige;
   border-top-left-radius: 15px;
   border-top-right-radius: 15px;

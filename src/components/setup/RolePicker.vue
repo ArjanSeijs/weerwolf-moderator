@@ -3,6 +3,7 @@ import RoleInput from "@/components/setup/RoleInput.vue";
 import CustomRoleInput from "@/components/setup/CustomRoleInput.vue";
 import {Ref, ref, UnwrapRef} from "vue";
 import {baseRoles, characterRoles, fullMoonRoles, miscRoles, Role} from "@/roles";
+import draggable from 'vuedraggable'
 
 const baseRolesRef = getRolesRef(baseRoles)
 const characterRolesRef = getRolesRef(characterRoles)
@@ -93,6 +94,9 @@ defineExpose({selectedRoles})
       </div>
     </div>
   </div>
+
+<!--  <h1>Order</h1>-->
+<!--  <draggable></draggable>-->
 </template>
 
 <style scoped>
