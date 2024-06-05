@@ -5,17 +5,15 @@ import {createApp, ref} from "vue";
 import GameScreen from "@/components/GameScreen.vue";
 import {Game, Player} from "@/game";
 import {Role} from "@/roles";
-import {roleOrder} from "@/roleUtil";
 import {i18n} from "@/i18n";
 
 const RRolePicker = ref<{ selectedRoles: () => Role[] }>(null)
 const RPlayerSelector = ref<{ players: Player[] }>(null)
 
 function startGame() {
-  let compareFn = (a: Role, b: Role) => roleOrder.indexOf(a.id) - roleOrder.indexOf(b.id);
   let gameOptions = {
     players: [...RPlayerSelector.value.players],
-    selectedRoles: [...RRolePicker.value.selectedRoles()].sort(compareFn)
+    selectedRoles: [...RRolePicker.value.selectedRoles()]
   };
 
   if (gameOptions.players.length === 0) return alert('No players!')
@@ -54,8 +52,8 @@ function loadGame() {
       <button type="button" class="btn btn-primary" @click="loadGame()">Load Game</button>
     </div>
   </div>
+
 </template>
 
 <style scoped>
-
 </style>

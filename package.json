@@ -14,7 +14,7 @@
     "bootstrap-icons": "^1.11.3",
     "vue": "^3.4.21",
     "vue-i18n": "^9.13.1",
-    "vuedraggable": "^2.24.3"
+    "vuedraggable": "^4.1.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.0.4",
