@@ -46,7 +46,6 @@ function loadGame() {
   <div class="p-3">
     <RolePicker ref="RRolePicker"/>
     <PlayerSelector ref="RPlayerSelector"/>
-    <!--  //TODO custom role order-->
     <div class="p-3 d-flex flex-wrap justify-content-center">
       <button type="button" class="btn btn-primary" @click="startGame()">Start Game</button>&nbsp;
       <button type="button" class="btn btn-primary" @click="loadGame()">Load Game</button>

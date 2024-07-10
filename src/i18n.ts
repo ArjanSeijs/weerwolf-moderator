@@ -1,7 +1,7 @@
 import {createI18n} from "vue-i18n";
 
 export const i18n = createI18n({
-    locale: 'nl', fallbackLng: 'en', messages: {
+    locale: 'nl', fallbackLng: 'nl', messages: {
         nl: {
             "dorpeling.description": "Gewone Burger.",
             "weerwolf.description": "Kunnen 1 iemand opeten.",
