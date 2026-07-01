@@ -7,7 +7,7 @@ import App from "@/App.vue";
 const {game1} = defineProps<{ game1: Game }>()
 const game = ref(game1)
 
-function selectRole($event, player: Player, roleId: string) {
+function selectRole($event: { target: HTMLInputElement; }, player: Player, roleId: string) {
   let input = $event.target as HTMLInputElement
   player.role = input.checked ? roleId : null
 }
@@ -79,7 +79,7 @@ onMounted(() => {
           <RoleTargets :game="game" :player="player" night="first" icon="👨‍🎓" roleID="wilde" field="wild_mentor"
                        action-target="other"/>
           <!---- Other Nights ---->
-          <RoleTargets :game="game" :player="player" night="all" icon="🛌" roleID="slet" field="slut_location"/>
+          <RoleTargets :game="game" :player="player" night="all" icon="🛌" roleID="surfer" field="surfer_location"/>
           <RoleTargets :game="game" :player="player" night="all" icon="⚕️" roleID="genezer" field="healer_protection"/>
           <RoleTargets :game="game" :player="player" night="all" icon="🛡️" roleID="heks" field="witch_protection"/>
 

@@ -15,6 +15,6 @@ export function getRoleFromId(roleId: string) {
     return RoleMap[roleId];
 }
 
-export let roleOrder = ["dief", "toneelspeler", "meisje", "slet", "cupido", "raadsheer", "tweeling", "drieling",
+export let roleOrder = ["dief", "toneelspeler", "meisje", "surfer", "cupido", "raadsheer", "tweeling", "drieling",
     "wilde", "beer", "dorpsoudste", "ziener", "vos", "genezer", "weerwolf", "oerwolf", "grote_boze_wolf", "heks",
     "witte_weerwolf", "zigeunerin", "fluitspeler"]

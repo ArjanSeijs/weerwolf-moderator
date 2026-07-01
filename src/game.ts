@@ -11,7 +11,7 @@ export type GameTime = {
     number: number
 }
 
-export type GameData = {
+export type PlayerData = {
     lover?: boolean
     wild_mentor?: boolean
 
@@ -24,7 +24,7 @@ export type GameData = {
     witch_target?: boolean
     healer_protection?: boolean
     witch_protection?: boolean
-    slut_location?: boolean
+    surfer_location?: boolean
 
     fox_power?: boolean //true
     village_elder_protection?: boolean //true
@@ -34,7 +34,7 @@ export class Player {
     name: string
     role?: string
     alive: boolean
-    gameData: GameData
+    gameData: PlayerData
 
     constructor(name: string) {
         this.name = name
@@ -44,7 +44,7 @@ export class Player {
 
     effectIcons() {
         let result = ""
-        if (this.gameData.slut_location) result += "🛌"
+        if (this.gameData.surfer_location) result += "🛌"
         if (this.gameData.healer_protection) result += "⚕️"
         if (this.gameData.witch_protection) result += "🛡️"
 
@@ -76,8 +76,8 @@ export class Player {
                 .length > 0;
             if (lover_death) return false
         }
-        if (this.role === "slet") {
-            let location = players.filter(p => p.gameData.slut_location && p !== this)[0]
+        if (this.role === "surfer") {
+            let location = players.filter(p => p.gameData.surfer_location && p !== this)[0]
             if (location !== undefined) return location.survivedNight(players, [...acc, this])
         }
 
@@ -93,7 +93,7 @@ export class Player {
         this.gameData.witch_target = false
         this.gameData.healer_protection = false
         this.gameData.witch_protection = false
-        this.gameData.slut_location = false
+        this.gameData.surfer_location = false
     }
 
     toJSON(): any {
