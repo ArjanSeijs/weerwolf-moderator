@@ -209,8 +209,8 @@ export let characterRoles: Array<Role> = [
 // == Homebrew & Misc ==
 export let miscRoles: Array<Role> = [
     {
-        id: "slet",
-        name: "Slet",
+        id: "surfer",
+        name: "Bank surfer",
         icon: "🛌",
         firstNight: true,
         night: true

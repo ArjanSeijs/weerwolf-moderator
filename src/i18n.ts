@@ -1,5 +1,6 @@
 import {createI18n} from "vue-i18n";
 
+//TODO names
 export const i18n = createI18n({
     locale: 'nl', fallbackLng: 'nl', messages: {
         nl: {
@@ -30,7 +31,7 @@ export const i18n = createI18n({
             "raadsheer.description": "Geeft een signaal om 1 keer een extra stemming te doen.",
             "toneelspeler.description": "Kiest 3 nachten een rol die hij die nacht vervuld. (Geen weerwolf)",
             "sektarier.description": "Wint als alle leden van de andere groep zijn uitgeschakeld.",
-            "slet.description": "Slaapt bij iemand anders. ",
+            "surfer.description": "Slaapt bij iemand anders. ",
             "witte_weerwolf.description": "Mag een medeweerwolf opeten (Elke 2e nacht).",
             "beer.description": "De spelleider gromt als hij naast een weerwolf zit.",
 
